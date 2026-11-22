@@ -8,9 +8,9 @@ GlobalRegistrator.register({
   url: "https://accounts.example.com/login",
   settings: {
     disableJavaScriptFileLoading: true,
-    disableJavaScriptEvaluation: true,
-    disableCSSFileLoading: true,
-    disableIframePageLoading: true,
+    enableJavaScriptEvaluation: false,
+    enableCSSFileLoading: false,
+    enableIframePageLoading: false,
     handleDisabledFileLoadingAsSuccess: true,
   },
 });
