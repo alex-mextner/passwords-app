@@ -73,7 +73,7 @@ def _plist_response(response: object = None, *, status: int = 200) -> requests.R
 
 
 def test_srp_request_uses_akd_identity(http: _Http, client: GSAClient) -> None:
-    client._request({"u": "nobody@example.invalid", "o": "init"})
+    client._request({"u": "nobody@example.com", "o": "init"})
     captured = http.captured
 
     assert captured["url"] == const.GSA_ENDPOINT

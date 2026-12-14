@@ -829,7 +829,7 @@ def test_a_url_with_credentials_in_an_error_never_reaches_the_journal(
     account: acct.Account, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
     down = (
-        "Could not get anisette data from http://user:hunter2@anisette.example:6969/?key=abc123: "
+        "Could not get anisette data from http://user:hunter2@anisette.example.com:6969/?key=abc123: "
         "connection refused"
     )
 

@@ -20,7 +20,7 @@ BROWSERS: Final[tuple[Browser, ...]] = ("firefox", "chrome", "chromium")
 
 HOST_NAME: Final = "io.github.alex_mextner.passwords"
 DESCRIPTION: Final = "Passwords for Linux: iCloud Keychain autofill"
-FIREFOX_EXTENSION_ID: Final = "passwords-app@alex-mextner.github.io"
+FIREFOX_EXTENSION_ID: Final = "passwords-app@alex-mextner.github.io"  # topology-ok
 CHROME_ORIGIN: Final = "chrome-extension://djaiceficanbdafmmlcmgbfjefiapjaf/"
 HOST_PATH_PLACEHOLDER: Final = "@HOST_PATH@"
 FILE_NAME: Final = f"{HOST_NAME}.json"

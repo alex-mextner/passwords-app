@@ -1,0 +1,32 @@
+# Attribute access that reads like a `.local` host name: the local side of a sync pair (`self.local`, `w.local`),
+# daemon state (`running.local`), WebExtension storage areas (`browser.local`, `storage.local`), `project.local.yml`.
+.serena/.gitignore
+extension/src/background/main.ts
+extension/src/background/service.ts
+extension/test/service.test.ts
+src/passwords_app/sync/plan.py
+tests/unit/sync/test_engine.py
+tests/unit/sync/test_sync_model.py
+tests/integration/cli/test_cli_daemon.py
+tests/integration/cli/test_cli_signin.py
+tests/integration/daemon/test_contract.py
+tests/integration/daemon/test_log_redaction.py
+tests/integration/daemon/test_signin_dbus.py
+# Host and URL matching vectors: loopback, RFC 1918, link-local, documentation addresses and `.local` names that the
+# site matcher and the label parser must classify. None is the address of a real host.
+extension/test/fixtures/site-match-cases.json
+tests/unit/core/test_urls.py
+tests/unit/cli/test_format.py
+tests/unit/daemon/test_items.py
+tests/unit/icloud/test_passwords.py
+tests/unit/icloud/test_transport_errors.py
+tests/unit/keyring/test_labels.py
+tests/unit/keyring/test_mapping.py
+tests/unit/sync/test_plan_linking.py
+tests/integration/keyring/test_store_crud.py
+tests/integration/keyring/test_store_seahorse.py
+# The Firefox extension id `name@host` (an identifier, not a mailbox) and the gettext template header placeholder.
+data/native-messaging/firefox.json.in
+docs/superpowers/plans/2026-10-10-passwords-app.md
+extension/PROTOCOL.md
+po/passwords-app.pot

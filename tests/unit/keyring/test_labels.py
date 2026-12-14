@@ -70,7 +70,7 @@ ACCEPTED: list[tuple[str, str, str]] = [
     ("o'brien @ example.ie", "https://example.ie", "o'brien"),
     ("DOMAIN\\user @ intranet.example.com", "https://intranet.example.com", "DOMAIN\\user"),
     ("user @ example.com/a/b/c", "https://example.com/a/b/c", "user"),
-    ("user @ http://192.168.0.1:8080/admin", "http://192.168.0.1:8080/admin", "user"),
+    ("user @ http://192.168.2.1:8080/admin", "http://192.168.2.1:8080/admin", "user"),
     # --- "site — username" (our own label shape, also en dash and spaced hyphen)
     (f"example.com {E} alice", "https://example.com", "alice"),
     (f"example.com {N} alice", "https://example.com", "alice"),
@@ -79,7 +79,7 @@ ACCEPTED: list[tuple[str, str, str]] = [
     (f"https://example.com/login {E} alice", "https://example.com/login", "alice"),
     (f"example.com {E}", "https://example.com", ""),
     (f"example.com:8443 {E} admin", "https://example.com:8443", "admin"),
-    (f"192.168.0.1 {E} root", "https://192.168.0.1", "root"),
+    (f"192.168.2.1 {E} root", "https://192.168.2.1", "root"),
     (f"[fe80::1]:443 {E} admin", "https://[fe80::1]:443", "admin"),
     (f"пример.рф {E} алиса", "https://пример.рф", "алиса"),
     (f"example.com {E} alice@example.com", "https://example.com", "alice@example.com"),
