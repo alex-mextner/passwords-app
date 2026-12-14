@@ -105,7 +105,7 @@ GSA_CALLS: dict[str, Call] = {
 
 ICLOUD_CALLS: dict[str, Call] = {
     "login-mobileme": lambda s: icloud.login_mobileme(
-        "user@example.invalid",
+        "user@example.com",
         "pet",
         "adsid",
         "client",
@@ -135,7 +135,7 @@ CLOUDKIT_CALLS: dict[str, Call] = {
 
 ESCROW_CALLS: dict[str, Call] = {
     "escrow-invoke": lambda s: EscrowRecovery(
-        s.base_url, "user@example.invalid", "pet", _Anisette()
+        s.base_url, "user@example.com", "pet", _Anisette()
     ).list_records(),
 }
 

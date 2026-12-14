@@ -207,7 +207,7 @@ class SrpHandshakeTests(unittest.TestCase):
         c2 = es.SrpClient.new((9).to_bytes(32, "big"))
         server_B = es._pad(es.N - 12345)  # arbitrary fixed B
         _, m1_a = c1.process(b"8467219025", b"pw", salt, server_B)
-        _, m1_b = c2.process(b"me@icloud.com", b"pw", salt, server_B)
+        _, m1_b = c2.process(b"me@example.com", b"pw", salt, server_B)
         assert m1_a != m1_b
 
     def test_wrong_password_diverges(self) -> None:
@@ -227,12 +227,12 @@ class _Anis:
 
 class GatedTests(unittest.TestCase):
     def test_recover_refuses_without_confirmation(self) -> None:
-        rec = es.EscrowRecovery("https://example", "me@icloud.com", "PET", _Anis())
+        rec = es.EscrowRecovery("https://example", "me@example.com", "PET", _Anis())
         with pytest.raises(es.EscrowGateError):
             rec.try_recover_escrow("label", b"123456")  # confirm_irreversible defaults False
 
     def test_request_builder_shape(self) -> None:
-        rec = es.EscrowRecovery("https://h/", "me@icloud.com", "PET", _Anis())
+        rec = es.EscrowRecovery("https://h/", "me@example.com", "PET", _Anis())
         req = rec._request("srp_init", "the-label", "TXN", blob="QUJD")
         # The body `command` is the serde SCREAMING_SNAKE_CASE form, NOT the PascalCase variant
         # name and NOT the lowercase URL slug.
@@ -283,7 +283,7 @@ class GatedTests(unittest.TestCase):
         # EscrowRequest renames its keys to camelCase, with an explicit override making the
         # transaction-uuid key `transactionUUID` (all-caps UUID), NOT `transactionUuid`.
         # version is the integer 1.
-        rec = es.EscrowRecovery("https://h", "me@icloud.com", "PET", _Anis())
+        rec = es.EscrowRecovery("https://h", "me@example.com", "PET", _Anis())
         req = rec._request("srp_init", "the-label", "TXN-ABC", blob="QUJD")
         assert set(req) == {
             "command",
@@ -316,7 +316,7 @@ class GatedTests(unittest.TestCase):
 
         rec = es.EscrowRecovery(
             "https://p99-escrowproxy.icloud.com/",
-            "person@icloud.com",
+            "person@example.com",
             "PET-XYZ",
             _Anis(),
             http=_Http(),
@@ -325,7 +325,7 @@ class GatedTests(unittest.TestCase):
 
         assert captured["url"] == "https://p99-escrowproxy.icloud.com/escrowproxy/api/srp_init"
         # Basic auth username = GSA email, password = PET token (NOT dsid, NOT mmeAuthToken)
-        assert captured["auth"] == ("person@icloud.com", "PET-XYZ")
+        assert captured["auth"] == ("person@example.com", "PET-XYZ")
         assert captured["headers"]["Content-Type"] == "application/x-apple-plst"
         # body is an XML plist whose command value is SCREAMING_SNAKE
         body = plistlib.loads(captured["data"])

@@ -133,7 +133,7 @@ def test_non_digits_are_ignored_but_focus_moves_to_the_box(text: str) -> None:
         "123 456",
         "123-456",
         "Your Apple Account code is: 123456. Don't share it with anyone.",
-        "Your Apple Account code is: 123 456.\n\n@apple.com #123456",
+        "Your Apple Account code is: 123 456.\n\n@apple.com #123456",  # topology-ok
     ],
 )
 @pytest.mark.parametrize("index", [0, 3, 5])

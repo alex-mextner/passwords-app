@@ -45,7 +45,7 @@ if TYPE_CHECKING:
 
 MARKER_VAR = "PASSWORDS_APP_GNOME_SHELL_SESSION"
 MODE_NAME = "passwords-app-harness"
-EXTENSION_UUID = "unsafe-mode@harness.passwords-app"
+EXTENSION_UUID = "unsafe-mode@harness.passwords-app"  # topology-ok
 SYSTEM_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 SYSTEM_DATA_DIRS = "/usr/local/share:/usr/share"
 # Only these activatable services exist on the private bus. The default service directories

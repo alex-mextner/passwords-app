@@ -34,7 +34,7 @@ def test_firefox_manifest() -> None:
         "description": DESCRIPTION,
         "path": str(HOST),
         "type": "stdio",
-        "allowed_extensions": ["passwords-app@alex-mextner.github.io"],
+        "allowed_extensions": ["passwords-app@alex-mextner.github.io"],  # topology-ok
     }
 
 
@@ -49,7 +49,7 @@ def test_chrome_manifests(browser: Browser) -> None:
 
 def test_identifiers() -> None:
     assert HOST_NAME == "io.github.alex_mextner.passwords"
-    assert FIREFOX_EXTENSION_ID == "passwords-app@alex-mextner.github.io"
+    assert FIREFOX_EXTENSION_ID == "passwords-app@alex-mextner.github.io"  # topology-ok
     # Chrome requires the trailing slash on an origin.
     assert CHROME_ORIGIN.endswith("/")
 

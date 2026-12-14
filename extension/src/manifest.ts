@@ -9,7 +9,7 @@ import packageJson from "../package.json";
 
 export type Target = "firefox" | "chrome";
 
-export const FIREFOX_ID = "passwords-app@alex-mextner.github.io";
+export const FIREFOX_ID = "passwords-app@alex-mextner.github.io"; // topology-ok
 /**
  * Public half of the key that pins the Chrome extension id (djaiceficanbdafmmlcmgbfjefiapjaf)
  * for unpacked loads, so the native host manifest can name it in allowed_origins. The private

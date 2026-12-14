@@ -162,7 +162,7 @@ _DELEGATES_OK = {
 
 def _login(http: _Http) -> tuple[str, str, dict[str, Any], dict[str, Any]]:
     return icloud.login_mobileme(
-        "user@example.invalid",
+        "user@example.com",
         "pet",
         "adsid",
         "client",
@@ -184,7 +184,7 @@ def test_login_mobileme_authenticates_with_apple_id_and_pet() -> None:
 
     http = _Http(_plist(_DELEGATES_OK))
     _login(http)
-    expected = "Basic " + base64.b64encode(b"user@example.invalid:pet").decode()
+    expected = "Basic " + base64.b64encode(b"user@example.com:pet").decode()
     assert http.calls[0]["headers"]["Authorization"] == expected
     assert http.calls[0]["headers"]["X-Apple-ADSID"] == "adsid"
 

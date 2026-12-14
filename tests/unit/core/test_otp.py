@@ -169,10 +169,10 @@ def test_parse_defaults() -> None:
 
 def test_parse_all_params() -> None:
     p = parse_otpauth(
-        f"otpauth://totp/ACME%20Co:john.doe%40email.com?secret={SECRET}"
+        f"otpauth://totp/ACME%20Co:john.doe%40example.com?secret={SECRET}"
         "&issuer=ACME%20Co&algorithm=SHA256&digits=8&period=60"
     )
-    assert (p.issuer, p.account) == ("ACME Co", "john.doe@email.com")
+    assert (p.issuer, p.account) == ("ACME Co", "john.doe@example.com")
     assert (p.algorithm, p.digits, p.period) == ("SHA256", 8, 60)
 
 
@@ -189,7 +189,7 @@ def test_parse_all_params() -> None:
         ("%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80:%D1%8F", "", "Пример", "я"),
         ("A:b:c", "", "A", "b:c"),
         ("Example:", "", "Example", None),
-        ("Big%20Corp:a%2Bb%40x.io", "", "Big Corp", "a+b@x.io"),
+        ("Big%20Corp:a%2Bb%40example.com", "", "Big Corp", "a+b@example.com"),
     ],
 )
 def test_parse_label(

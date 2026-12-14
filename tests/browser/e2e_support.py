@@ -54,7 +54,7 @@ LOOKALIKE: Final = "login.northwind.example.evil.example"
 SQUAT: Final = "northwind-login.example"
 HOSTS: Final = (NORTHWIND, FABRIKAM, LOOKALIKE, SQUAT)
 
-FIREFOX_ID: Final = "passwords-app@alex-mextner.github.io"
+FIREFOX_ID: Final = "passwords-app@alex-mextner.github.io"  # topology-ok
 # Fixed internal UUID so moz-extension:// URLs are known before the add-on is installed.
 FIREFOX_UUID: Final = "6f0b8d3e-1c2a-4b5e-9d7f-0a1b2c3d4e5f"
 CHROME_ID: Final = "djaiceficanbdafmmlcmgbfjefiapjaf"
